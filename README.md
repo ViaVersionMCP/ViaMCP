@@ -22,6 +22,7 @@ If you are interested in the project, or you have issues / suggestions, feel fre
     * [~~Client Tick Fixes for 1.21.2+~~](#client-tick-fixes-for-1212)
     * [New Attributes Fixes for 26.2+](#new-attributes-fix-for-262)
     * [Hypixel Join Fix](#hypixel-join-fix)
+    * [Login Fixes for 26.4+](#login-fixes-for-264)
   * [Sending raw packets (e.g 1.9 interactions)](#sending-raw-packets-eg-19-interactions)
   * [Exporting Without JAR Files](#exporting-without-jar-files)
 <!-- TOC -->
@@ -421,6 +422,14 @@ if (ViaLoadingBase.getInstance().getTargetVersion().newerThanOrEqualTo(ProtocolV
 	packetInfo.sendToServer(Protocol1_20_3To1_20_2.class);
 }
 ```
+
+### Login Fixes for 26.4+
+
+- Add `ViaMCP.INSTANCE.ensure264Providers();` on the line right above `p_initChannel_1_.pipeline().addLast(new MCPVLBPipeline(user));` (after `new ProtocolPipelineImpl(user)`).
+
+> **Note:** Make sure the `SessionKeys26_4` replacement is loaded before the copy bundled in `ViaVersion-*.jar` (keep project classes first, or patch the jar); otherwise Java 8 still fails with `XDH KeyFactory not available`.
+
+> **Note:** The `v1.21.x` tree does not provide a usable 26.4 login fix yet. Its copy still uses the 1.8.x/1.12.x MCP names (`NettyCompressionDecoder`, `NettyCompressionEncoder`, `net.minecraft.util.Session`), which do not exist under the 1.21.x official mappings; adapt it to `ClientConnection#setCompressionThreshold`, `ApiServices#sessionService` and `net.minecraft.client.User` before using it.
 
 ## Sending raw packets (e.g 1.9 interactions)
 You can send raw packets with ViaMCP, you can use the following code to send raw packets:

@@ -17,6 +17,8 @@ package de.florianmichael.viamcp;
 
 import com.viaversion.viabackwards.protocol.v1_17to1_16_4.Protocol1_17To1_16_4;
 import com.viaversion.viaversion.api.Via;
+import com.viaversion.viaversion.protocols.v26_3to26_4.provider.ConnectionOptionsProvider;
+import com.viaversion.viaversion.protocols.v26_3to26_4.provider.KeyExchangeProvider;
 import com.viaversion.viaversion.protocols.v1_16_1to1_16_2.packet.ClientboundPackets1_16_2;
 import com.viaversion.viaversion.protocols.v1_16_1to1_16_2.packet.ServerboundPackets1_16_2;
 import com.viaversion.viaversion.protocols.v1_16_4to1_17.packet.ClientboundPackets1_17;
@@ -29,6 +31,8 @@ import com.viaversion.viaversion.protocols.base.ServerboundLoginPackets;
 import com.viaversion.viaversion.api.protocol.remapper.PacketHandlers;
 import com.viaversion.viabackwards.protocol.v1_17to1_16_4.storage.PlayerLastCursorItem;
 
+import cn.ghostkokoro.viafix.ViaConnectionOptionsProvider;
+import cn.ghostkokoro.viafix.ViaKeyExchangeProvider;
 import de.florianmichael.vialoadingbase.ViaLoadingBase;
 import de.florianmichael.viamcp.gui.AsyncVersionSlider;
 
@@ -64,6 +68,11 @@ public class ViaMCP {
         final Protocol1_17To1_16_4 protocol = Via.getManager().getProtocolManager().getProtocol(Protocol1_17To1_16_4.class);
         protocol.registerClientbound(ClientboundPackets1_17.PING, ClientboundPackets1_16_2.CONTAINER_ACK, wrapper -> {}, true);
         protocol.registerServerbound(ServerboundPackets1_16_2.CONTAINER_ACK, ServerboundPackets1_17.PONG, wrapper -> {}, true);
+    }
+
+    public void ensure264Providers() {
+        Via.getManager().getProviders().use(KeyExchangeProvider.class, new ViaKeyExchangeProvider());
+        Via.getManager().getProviders().use(ConnectionOptionsProvider.class, new ViaConnectionOptionsProvider());
     }
     
     private void fixHypixelLogin() {
