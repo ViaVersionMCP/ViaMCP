@@ -1,14 +1,15 @@
 package cn.ghostkokoro.viafix;
 
-import com.viaversion.viaversion.api.connection.UserConnection;
-import com.viaversion.viaversion.protocols.v26_3to26_4.crypto.SessionKeys26_4;
-import com.viaversion.viaversion.protocols.v26_3to26_4.provider.KeyExchangeProvider;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.Session;
-
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
+
+import com.viaversion.viaversion.api.connection.UserConnection;
+import com.viaversion.viaversion.protocols.v26_3to26_4.crypto.SessionKeys26_4;
+import com.viaversion.viaversion.protocols.v26_3to26_4.provider.KeyExchangeProvider;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.User;
 
 public final class ViaKeyExchangeProvider implements KeyExchangeProvider {
 
@@ -26,10 +27,9 @@ public final class ViaKeyExchangeProvider implements KeyExchangeProvider {
 
         if (exchange.shouldAuthenticate()) {
             try {
-                Minecraft mc = Minecraft.getMinecraft();
-                Session session = mc.getSession();
-                mc.getSessionService().joinServer(session.getProfile(), session.getToken(),
-                        keys.authenticationDigest());
+                Minecraft mc = Minecraft.getInstance();
+                User session = mc.getUser();
+                mc.services().sessionService().joinServer(session.getProfileId(), session.getAccessToken(), keys.authenticationDigest());
             } catch (Exception e) {
                 throw new RuntimeException("Failed to join session server", e);
             }

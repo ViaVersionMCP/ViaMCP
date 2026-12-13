@@ -22,29 +22,36 @@ import com.viaversion.viaversion.api.protocol.version.ProtocolVersion;
 
 import de.florianmichael.vialoadingbase.ViaLoadingBase;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.HitResult;
 
 public class AttackOrder {
 	
 	private static final Minecraft mc = Minecraft.getInstance();
-
+	
     public static void sendConditionalSwing(HitResult ray, InteractionHand enumHand) {
         if (ray != null && ray.getType() != HitResult.Type.ENTITY) mc.player.swing(enumHand);
     }
 
-    public static void sendFixedAttack(Player entityIn, Entity target, InteractionHand enumHand) {
+    public static void sendFixedAttack(Player entityIn, Entity target, InteractionHand enumHand, boolean spearFix) {
         if (ViaLoadingBase.getInstance().getTargetVersion().olderThanOrEqualTo(ProtocolVersion.v1_8)) {
         	if(enumHand != null) {
-        		mc.player.swing(InteractionHand.MAIN_HAND);
+        		entityIn.swing(InteractionHand.MAIN_HAND);
         	}
             mc.gameMode.attack(entityIn, target);
         } else {
-            mc.gameMode.attack(entityIn, target);
+        	ItemStack mainHandItem = entityIn.getMainHandItem();
+        	if(mainHandItem.has(DataComponents.PIERCING_WEAPON) && spearFix) {
+        		mc.gameMode.piercingAttack(mainHandItem.get(DataComponents.PIERCING_WEAPON));
+        	} else {
+        		mc.gameMode.attack(entityIn, target);
+        	}
         	if(enumHand != null) {
-        		mc.player.swing(enumHand);
+        		entityIn.swing(enumHand);
         	}
         }
     }
