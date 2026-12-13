@@ -429,8 +429,6 @@ if (ViaLoadingBase.getInstance().getTargetVersion().newerThanOrEqualTo(ProtocolV
 
 > **Note:** Make sure the `SessionKeys26_4` replacement is loaded before the copy bundled in `ViaVersion-*.jar` (keep project classes first, or patch the jar); otherwise Java 8 still fails with `XDH KeyFactory not available`.
 
-> **Note:** The `v1.21.x` tree does not provide a usable 26.4 login fix yet. Its copy still uses the 1.8.x/1.12.x MCP names (`NettyCompressionDecoder`, `NettyCompressionEncoder`, `net.minecraft.util.Session`), which do not exist under the 1.21.x official mappings; adapt it to `ClientConnection#setCompressionThreshold`, `ApiServices#sessionService` and `net.minecraft.client.User` before using it.
-
 ## Sending raw packets (e.g 1.9 interactions)
 You can send raw packets with ViaMCP, you can use the following code to send raw packets:
 ```java
