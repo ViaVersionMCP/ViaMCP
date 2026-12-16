@@ -1,14 +1,16 @@
 package cn.ghostkokoro.viafix;
 
+import java.security.GeneralSecurityException;
+
+import javax.crypto.Cipher;
+
 import com.viaversion.viaversion.api.connection.UserConnection;
 import com.viaversion.viaversion.protocols.v26_3to26_4.crypto.SessionKeys26_4;
 import com.viaversion.viaversion.protocols.v26_3to26_4.provider.ConnectionOptionsProvider;
-import io.netty.channel.ChannelPipeline;
-import net.minecraft.network.NettyCompressionDecoder;
-import net.minecraft.network.NettyCompressionEncoder;
 
-import javax.crypto.Cipher;
-import java.security.GeneralSecurityException;
+import io.netty.channel.ChannelPipeline;
+import net.minecraft.network.CompressionDecoder;
+import net.minecraft.network.CompressionEncoder;
 
 public final class ViaConnectionOptionsProvider implements ConnectionOptionsProvider {
 
@@ -52,21 +54,21 @@ public final class ViaConnectionOptionsProvider implements ConnectionOptionsProv
 
     private static void enableInboundCompression(ChannelPipeline pipeline, int threshold) {
         Object existing = pipeline.get("decompress");
-        if (existing instanceof NettyCompressionDecoder) {
-            ((NettyCompressionDecoder) existing).setCompressionTreshold(threshold);
+        if (existing instanceof CompressionDecoder) {
+            ((CompressionDecoder) existing).setThreshold(threshold, true);
         } else if (existing == null) {
             String anchor = pipeline.get("via-decoder") != null ? "via-decoder" : "decoder";
-            pipeline.addBefore(anchor, "decompress", new NettyCompressionDecoder(threshold));
+            pipeline.addBefore(anchor, "decompress", new CompressionDecoder(threshold, true));
         }
     }
 
     private static void enableOutboundCompression(ChannelPipeline pipeline, int threshold) {
         Object existing = pipeline.get("compress");
-        if (existing instanceof NettyCompressionEncoder) {
-            ((NettyCompressionEncoder) existing).setCompressionTreshold(threshold);
+        if (existing instanceof CompressionEncoder) {
+            ((CompressionEncoder) existing).setThreshold(threshold);
         } else if (existing == null) {
             String anchor = pipeline.get("via-encoder") != null ? "via-encoder" : "encoder";
-            pipeline.addBefore(anchor, "compress", new NettyCompressionEncoder(threshold));
+            pipeline.addBefore(anchor, "compress", new CompressionEncoder(threshold));
         }
     }
 }

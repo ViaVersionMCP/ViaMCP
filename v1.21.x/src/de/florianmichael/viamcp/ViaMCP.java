@@ -18,21 +18,25 @@
 
 package de.florianmichael.viamcp;
 
+import java.io.File;
+
 import com.viaversion.viabackwards.protocol.v1_17to1_16_4.Protocol1_17To1_16_4;
+import com.viaversion.viabackwards.protocol.v26_2to26_1.Protocol26_2To26_1;
 import com.viaversion.viaversion.api.Via;
-import com.viaversion.viaversion.protocols.v26_3to26_4.provider.ConnectionOptionsProvider;
-import com.viaversion.viaversion.protocols.v26_3to26_4.provider.KeyExchangeProvider;
+import com.viaversion.viaversion.api.type.Types;
 import com.viaversion.viaversion.protocols.v1_16_1to1_16_2.packet.ClientboundPackets1_16_2;
 import com.viaversion.viaversion.protocols.v1_16_1to1_16_2.packet.ServerboundPackets1_16_2;
 import com.viaversion.viaversion.protocols.v1_16_4to1_17.packet.ClientboundPackets1_17;
 import com.viaversion.viaversion.protocols.v1_16_4to1_17.packet.ServerboundPackets1_17;
+import com.viaversion.viaversion.protocols.v1_21_11to26_1.packet.ClientboundPackets26_1;
+import com.viaversion.viaversion.protocols.v26_3to26_4.provider.ConnectionOptionsProvider;
+import com.viaversion.viaversion.protocols.v26_3to26_4.provider.KeyExchangeProvider;
+
 import cn.ghostkokoro.viafix.ViaConnectionOptionsProvider;
 import cn.ghostkokoro.viafix.ViaKeyExchangeProvider;
 import de.florianmichael.vialoadingbase.ViaLoadingBase;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
-
-import java.io.File;
 
 public class ViaMCP {
 	

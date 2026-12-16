@@ -20,14 +20,11 @@ package de.florianmichael.viamcp.protocolinfo;
 
 import com.viaversion.viaversion.api.protocol.version.ProtocolVersion;
 
-import java.util.Arrays;
-import java.util.List;
-
 public enum ProtocolInfo {
 	
 	R_26_4_1("Deep Freeze", "December 10, 2026", ProtocolVersion.v26_4_1),
-	R_26_4("Deep Freeze", "December 8, 2026", ProtocolVersion.v26_4),
-	R_26_3("Wilderness Bound", "September 15, 2026", ProtocolVersion.v26_3),
+    R_26_4("Deep Freeze", "December 8, 2026", ProtocolVersion.v26_4),
+    R_26_3("Wilderness Bound", "September 15, 2026", ProtocolVersion.v26_3),
     R_26_2("Chaos Cubed", "June 16, 2026", ProtocolVersion.v26_2),
     R_26_1("Tiny Takeover", "March 24, 2026", ProtocolVersion.v26_1),
     R1_21_11("Mounts of Mayhem", "December 9, 2025", ProtocolVersion.v1_21_11),
